@@ -19,15 +19,32 @@ function fail(message) {
   process.exit(1);
 }
 
+function checkDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) fail('Ngày phải có dạng YYYY-MM-DD.');
+  const date = new Date(value + 'T00:00:00Z');
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    fail('Ngày không có thật.');
+  }
+}
+
 function add(args) {
-  const title = args.join(' ').trim();
+  const flag = args.indexOf('--han');
+  let due;
+  if (flag !== -1) {
+    if (flag === args.length - 1) fail('Thiếu ngày sau --han.');
+    if (flag !== args.length - 2) fail('Đặt --han YYYY-MM-DD ở cuối lệnh.');
+    due = args[flag + 1];
+    checkDate(due);
+  }
+  const title = (due ? args.slice(0, flag) : args).join(' ').trim();
   if (title === '') fail('Tên việc không được rỗng.');
   const data = load();
   const task = { id: data.nextId, title, done: false };
+  if (due) task.due = due;
   data.tasks.push(task);
   data.nextId += 1;
   save(data);
-  console.log(`Đã thêm #${task.id}: ${task.title}`);
+  console.log(`Đã thêm #${task.id}: ${task.title}${due ? ` (hạn ${due})` : ''}`);
 }
 
 function list() {

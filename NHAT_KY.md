@@ -1,58 +1,23 @@
-# Nhật ký Bài tổng hợp: hạn của việc
+# Nhật ký kiểm chứng hạn của việc
 
-- Họ tên: ...
-- Lớp: ...
-- Ngày làm: ...
+Huỳnh La Tiến Lộc · ADV-k24 · 21/12/2026
 
-Mỗi bước điền một khối. Cột "Quyết định" chỉ ghi Giữ, Sửa hoặc Loại bỏ. Nếu không thấy chỗ hỏng, ghi một dòng "Không thấy chỗ hỏng" kèm bằng chứng.
+Codex thực hiện trực tiếp cả ba bước. Không dùng Fast, Planning hay quy trình hỏi trước trong Antigravity. Mỗi bước bắt đầu và kết thúc bằng việc chép `mau_du_lieu/todos_cu.json` thành `todos.json`. Chạy `node todo.js list` trong Git Bash, chuyển đầu ra vào hai tệp tương ứng trước và sau khi sửa. Diff được đọc trước khi ghi nhật ký.
 
-## Bước 1: add có hạn
+## Bước 1 · add có hạn
 
-- Chế độ và mức hỏi trước đã dùng: ...
-
-| Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
+| Nguồn | Lệnh | Kết quả |
 |---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 1` | .../... đạt; hỏng (nếu có): ... |
-| Diff | `git status --short`, `git diff --stat` | Agent đụng các tệp: ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | ... |
+| Bộ kiểm tra | `node kiem_tra.js 1` | 10/10 ngay lần đầu và sau kiểm chứng |
+| Diff | `git status --short`, `git diff --stat`, `git diff --check` | Chỉ M todo.js, thêm 19 dòng và xóa 2 dòng. Không có lỗi khoảng trắng. |
+| Chạy thật | `node todo.js add Gửi báo giá --han 2026-12-20` | Đã thêm #4: Gửi báo giá (hạn 2026-12-20). JSON lưu due đúng ngày. |
+| Chạy thật | `node todo.js add A --han 2026-02-30` | “Ngày không có thật.”, mã 1. Get-FileHash cho kết quả giống nhau trước và sau. |
+| Chạy thật | `node todo.js add Gọi lại` | Đã thêm #5: Gọi lại. Không có trường due. |
+| Bản lưu | `git diff --no-index ../ban_luu_b1.txt ../ban_sau_b1.txt` | Không có khác biệt, mã 0. |
 
 | Điều thấy | Quyết định | Vì sao |
 |---|---|---|
-| ... | ... | ... |
+| Kiểm ngày bằng cách so lại chuỗi sau chuyển đổi | Giữ | Loại được ngày bị JavaScript tự đẩy sang tháng sau và không làm mất số #5. |
 
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
+Một lượt triển khai bằng Codex, 0 lượt gửi Antigravity, 0 lần quay lui.
 
-## Bước 2: list hiện hạn
-
-- Chế độ và mức hỏi trước đã dùng: ...
-
-| Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
-|---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 2` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b2.txt ../ban_sau_b2.txt` | ... |
-
-| Điều thấy | Quyết định | Vì sao |
-|---|---|---|
-| ... | ... | ... |
-
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
-
-## Bước 3: lệnh due
-
-- Chế độ và mức hỏi trước đã dùng: ...
-
-| Nguồn bằng chứng | Lệnh đã chạy | Kết quả đọc được |
-|---|---|---|
-| Bộ kiểm tra | `node kiem_tra.js 3` | ... |
-| Diff | ... | ... |
-| Chạy thật | ... | ... |
-| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | ... |
-
-| Điều thấy | Quyết định | Vì sao |
-|---|---|---|
-| ... | ... | ... |
-
-Số lượt gửi cho agent: ... | Số lần quay lui: ... | Bộ kiểm tra ngay khi agent báo xong: .../... | Sau khi xử lý: .../...
