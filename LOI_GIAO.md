@@ -29,3 +29,17 @@ Tiêu chí hoàn thành:
 - `node todo.js done 4` in “Đã xong #4: Gửi báo giá”.
 - `node todo.js list` sau done có dòng cuối “#4 [x] Gửi báo giá (hạn 2026-12-20)”.
 ```
+
+## Bước 3
+
+```text
+Mục tiêu: Thêm due [YYYY-MM-DD] để tìm các việc chưa xong đến hạn.
+Bối cảnh: Bước 1 có checkDate và trường due, bước 2 có formatTask. Trên mẫu cũ, thêm lần lượt A hạn 2026-12-21, B và C cùng hạn 2026-12-20 bằng add --han.
+Ràng buộc: Chỉ sửa todo.js, giữ lệnh cũ và dữ liệu cũ. Không cài gói. due chỉ đọc. So ngày dạng chuẩn, xếp hạn tăng rồi số tăng. Mặc định dùng lịch địa phương của máy.
+Tiêu chí hoàn thành:
+- `node todo.js due 2026-12-21` in #5, #6, #4, chỉ hai dòng đầu kết thúc bằng (hạn 2026-12-20, quá hạn).
+- `node todo.js due 2026-12-19` in “Không có việc đến hạn.”, mã 0.
+- `node todo.js due 2026-02-29` in một dòng báo ngày không có thật, mã 1.
+- `node todo.js due` cho kết quả giống khi truyền ngày địa phương hôm nay.
+- Sau `node todo.js done 5`, `node todo.js due 2026-12-20` chỉ in “#6 [ ] C (hạn 2026-12-20)”.
+```
