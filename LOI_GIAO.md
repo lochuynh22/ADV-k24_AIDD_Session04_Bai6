@@ -1,36 +1,18 @@
-# Lời giao cho từng bước
+# Lời giao từng bước
 
-Họ tên: ...
-Lớp: ...
-
-Mỗi bước một khung bốn phần, nhỏ hơn khung tổng ở `THIET_KE.md`. Khung bước sau phải nói rõ bước trước đã xong những gì (đó là phần Bối cảnh của nó). Tiêu chí mỗi bước 3 đến 6 gạch. Commit khung của bước **trước khi giao** (`Yêu cầu bước K`); đã commit thì không sửa khối `text` đó nữa, câu sửa gửi thêm cho agent thì ghi vào nhật ký.
+Huỳnh La Tiến Lộc · ADV-k24 · 21/12/2026
 
 ## Bước 1
 
 ```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
+Mục tiêu: Thêm tùy chọn --han YYYY-MM-DD ở cuối add và lưu hạn hợp lệ.
+Bối cảnh: todo.js có add, list và done. Dùng mẫu cũ có ba việc, nextId bằng 4.
+Ràng buộc: Chỉ sửa todo.js, giữ lệnh cũ và dữ liệu cũ, không cài gói. Kiểm tên và ngày trước khi ghi. Mỗi lỗi in một dòng lý do, mã 1, không đổi todos.json.
 Tiêu chí hoàn thành:
-- ...
-```
-
-## Bước 2
-
-```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
-Tiêu chí hoàn thành:
-- ...
-```
-
-## Bước 3
-
-```text
-Mục tiêu: ...
-Bối cảnh: ...
-Ràng buộc: ...
-Tiêu chí hoàn thành:
-- ...
+- `node todo.js add Gửi báo giá --han 2026-12-20` in “Đã thêm #4: Gửi báo giá (hạn 2026-12-20)” và lưu due là 2026-12-20.
+- `node todo.js add A --han 2026-02-30` báo ngày không có thật.
+- `node todo.js add A --han 20-12-2026` báo sai định dạng.
+- `node todo.js add A --han` báo thiếu giá trị.
+- `node todo.js add --han 2026-12-20` báo tên rỗng.
+- `node todo.js add Gọi lại` in “Đã thêm #5: Gọi lại”, không lưu trường due.
 ```
