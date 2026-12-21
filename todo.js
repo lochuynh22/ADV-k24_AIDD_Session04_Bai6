@@ -47,6 +47,11 @@ function add(args) {
   console.log(`Đã thêm #${task.id}: ${task.title}${due ? ` (hạn ${due})` : ''}`);
 }
 
+function formatTask(task) {
+  const suffix = task.due ? ` (hạn ${task.due})` : '';
+  return `#${task.id} [${task.done ? 'x' : ' '}] ${task.title}${suffix}`;
+}
+
 function list() {
   const data = load();
   if (data.tasks.length === 0) {
@@ -54,7 +59,7 @@ function list() {
     return;
   }
   for (const t of [...data.tasks].sort((a, b) => a.id - b.id)) {
-    console.log(`#${t.id} [${t.done ? 'x' : ' '}] ${t.title}`);
+    console.log(formatTask(t));
   }
 }
 
