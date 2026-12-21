@@ -1,5 +1,4 @@
-// App Todo dòng lệnh theo HOP_DONG.md: add, list, done.
-// Bản dựng lại cố định của Lần 0 (người soạn viết, qua 8/8 test lần 0), dùng khi không còn repo buổi 2.
+// Todo dòng lệnh theo HOP_DONG.md và HOP_DONG_V2.md.
 const fs = require('node:fs');
 const path = require('node:path');
 
@@ -47,8 +46,8 @@ function add(args) {
   console.log(`Đã thêm #${task.id}: ${task.title}${due ? ` (hạn ${due})` : ''}`);
 }
 
-function formatTask(task) {
-  const suffix = task.due ? ` (hạn ${task.due})` : '';
+function formatTask(task, overdue = false) {
+  const suffix = task.due ? ` (hạn ${task.due}${overdue ? ', quá hạn' : ''})` : '';
   return `#${task.id} [${task.done ? 'x' : ' '}] ${task.title}${suffix}`;
 }
 
@@ -74,9 +73,27 @@ function done(args) {
   console.log(`Đã xong #${task.id}: ${task.title}`);
 }
 
+function today() {
+  const now = new Date();
+  const pad = n => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+}
+
+function due([cutoff = today(), ...extra]) {
+  if (extra.length) fail('Cách dùng: node todo.js due [YYYY-MM-DD]');
+  checkDate(cutoff);
+  const tasks = load().tasks
+    .filter(t => !t.done && t.due && t.due <= cutoff)
+    .sort((a, b) => a.due.localeCompare(b.due) || a.id - b.id);
+  if (!tasks.length) console.log('Không có việc đến hạn.');
+  for (const task of tasks) {
+    console.log(formatTask(task, task.due < cutoff));
+  }
+}
+
 const [command, ...args] = process.argv.slice(2);
-const commands = { add, list, done };
+const commands = { add, list, done, due };
 if (!commands[command]) {
-  fail('Cách dùng: node todo.js add "<tên việc>" | list | done <số>');
+  fail('Cách dùng: node todo.js add "<tên việc>" [--han YYYY-MM-DD] | list | done <số> | due [YYYY-MM-DD]');
 }
 commands[command](args);

@@ -38,3 +38,23 @@ Một lượt triển khai bằng Codex, 0 lượt gửi Antigravity, 0 lần qu
 
 Một lượt triển khai bằng Codex, 0 lượt gửi Antigravity, 0 lần quay lui.
 
+
+## Bước 3 · lệnh due
+
+| Nguồn | Lệnh | Kết quả |
+|---|---|---|
+| Bộ kiểm tra | `node kiem_tra.js 3` | 20/20 ngay lần đầu và sau kiểm chứng |
+| Diff | `git status --short`, `git diff --stat`, `git diff --check` | Chỉ M todo.js, thêm 23 dòng và xóa 6 dòng. Không có lỗi khoảng trắng. |
+| Chuẩn bị | `node todo.js add A --han 2026-12-21`, `node todo.js add B --han 2026-12-20`, `node todo.js add C --han 2026-12-20` | Tạo #4, #5, #6. |
+| Chạy thật | `node todo.js due 2026-12-21`, `node todo.js due` | Cả hai in #5, #6, #4. Chỉ B và C có “, quá hạn”. |
+| Chạy thật | `node todo.js due 2026-12-19`, `node todo.js due 2026-02-29` | “Không có việc đến hạn.” mã 0, sau đó “Ngày không có thật.” mã 1. Hash dữ liệu không đổi sau các truy vấn. |
+| Chạy thật | `node todo.js done 5`, `node todo.js due 2026-12-20` | Chỉ còn #6 [ ] C (hạn 2026-12-20). |
+| Bản lưu | `git diff --no-index ../ban_luu_b3.txt ../ban_sau_b3.txt` | Không có khác biệt, mã 0. |
+
+| Điều thấy | Quyết định | Vì sao |
+|---|---|---|
+| Lọc bằng <= và đánh dấu bằng < | Giữ | Việc đúng ngày vẫn xuất hiện với hạn bình thường. |
+| Hai ca due xanh ngay từ bản gốc | Loại bỏ | Loại bỏ kết luận rằng due đã kiểm ngày đúng khi chưa xem thông báo thực tế. |
+
+Một lượt triển khai bằng Codex, 0 lượt gửi Antigravity, 0 lần quay lui.
+
